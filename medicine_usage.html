@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>د درملو مصرف</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 50px;
+        }
+
+        .header h1 {
+            margin: 8px 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .box h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        select,
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="icon">
+        💊
+    </div>
+
+    <h1>
+        د درملو مصرف
+    </h1>
+
+    <p>
+        ناروغانو ته د ورکړل شوو درملو ثبت
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <a href="/medicines" class="back">
+        ⬅ د درملو پاڼې ته بېرته
+    </a>
+
+
+    <!-- CONSUMPTION FORM -->
+
+    <div class="box">
+
+        <h2>
+            ➕ د درملو مصرف ثبت کړه
+        </h2>
+
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+
+                <!-- MEDICINE -->
+
+                <div>
+
+                    <label>
+                        درمل انتخاب کړئ
+                    </label>
+
+                    <select name="medicine_id" required>
+
+                        <option value="">
+                            -- درمل انتخاب کړئ --
+                        </option>
+
+                        {% for medicine in medicines %}
+
+                        <option value="{{ medicine['id'] }}">
+
+                            {{ medicine['medicine_name'] }}
+
+                            -
+
+                            پاتې:
+                            {{ medicine['quantity_in']|int - medicine['quantity_out']|int }}
+
+                            {{ medicine['unit'] or '' }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- PATIENT -->
+
+                <div>
+
+                    <label>
+                        ناروغ انتخاب کړئ
+                    </label>
+
+                    <select name="patient_id">
+
+                        <option value="">
+                            -- ناروغ انتخاب کړئ --
+                        </option>
+
+                        {% for patient in patients %}
+
+                        <option value="{{ patient['id'] }}">
+
+                            {{ patient['patient_name'] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+
+                <div>
+
+                    <label>
+                        مقدار
+                    </label>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        required
+                        placeholder="مثلاً 10"
+                    >
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div>
+
+                    <label>
+                        د مصرف نېټه
+                    </label>
+
+                    <input
+                        type="date"
+                        name="usage_date"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <div style="margin-top:18px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="اختیاري یادښت"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                💾 مصرف ثبت کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- USAGE HISTORY -->
+
+    <div class="box">
+
+        <h2>
+            📋 د درملو د مصرف تاریخچه
+        </h2>
+
+
+        {% if usages %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>درمل</th>
+
+                        <th>ناروغ</th>
+
+                        <th>مقدار</th>
+
+                        <th>نېټه</th>
+
+                        <th>یادښت</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for usage in usages %}
+
+                    <tr>
+
+                        <td>
+                            {{ usage["id"] }}
+                        </td>
+
+                        <td>
+                            {{ usage["medicine_name"] }}
+                        </td>
+
+                        <td>
+                            {{ usage["patient_name"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ usage["quantity"] }}
+                        </td>
+
+                        <td>
+                            {{ usage["usage_date"] }}
+                        </td>
+
+                        <td>
+                            {{ usage["notes"] or "-" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            تر اوسه د درملو مصرف نه دی ثبت شوی.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

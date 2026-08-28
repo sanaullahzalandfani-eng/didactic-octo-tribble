@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ناروغان</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header-icon {
+            font-size: 50px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <div class="header-icon">
+        🧑‍🤝‍🧑
+    </div>
+
+    <h1>
+        د ناروغانو مدیریت
+    </h1>
+
+    <p>
+        د ناروغانو ثبت او معلومات
+    </p>
+
+</div>
+
+
+<div class="container">
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <!-- REGISTER PATIENT -->
+
+    <div class="box">
+
+        <h2>
+            ➕ نوی ناروغ ثبت کړه
+        </h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>د ناروغ نوم</label>
+
+                    <input
+                        type="text"
+                        name="patient_name"
+                        placeholder="بشپړ نوم"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label>د پلار نوم</label>
+
+                    <input
+                        type="text"
+                        name="father_name"
+                        placeholder="د پلار نوم"
+                    >
+                </div>
+
+
+                <div>
+                    <label>عمر</label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        min="0"
+                        placeholder="عمر"
+                    >
+                </div>
+
+
+                <div>
+                    <label>جنسیت</label>
+
+                    <select name="gender">
+
+                        <option value="">
+                            انتخاب کړئ
+                        </option>
+
+                        <option value="نارینه">
+                            نارینه
+                        </option>
+
+                        <option value="ښځینه">
+                            ښځینه
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>تلیفون</label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        placeholder="0700000000"
+                    >
+                </div>
+
+
+                <div>
+                    <label>د ناروغ ډول</label>
+
+                    <select name="patient_type">
+
+                        <option value="">
+                            انتخاب کړئ
+                        </option>
+
+                        <option value="عادي">
+                            عادي ناروغ
+                        </option>
+
+                        <option value="نسخه‌یي">
+                            نسخه‌یي ناروغ
+                        </option>
+
+                        <option value="ولادي">
+                            ولادي ناروغ
+                        </option>
+
+                        <option value="نور">
+                            نور
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:15px;">
+
+                <label>
+                    ادرس
+                </label>
+
+                <input
+                    type="text"
+                    name="address"
+                    placeholder="د ناروغ ادرس"
+                >
+
+            </div>
+
+
+            <div style="margin-top:15px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="اختیاري یادښت"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                💾 ناروغ ثبت کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- PATIENT LIST -->
+
+    <div class="box">
+
+        <h2>
+            📋 د ناروغانو لست
+        </h2>
+
+        {% if patients %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>نوم</th>
+
+                        <th>د پلار نوم</th>
+
+                        <th>عمر</th>
+
+                        <th>جنسیت</th>
+
+                        <th>تلیفون</th>
+
+                        <th>د ناروغ ډول</th>
+
+                        <th>ادرس</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for patient in patients %}
+
+                    <tr>
+
+                        <td>
+                            {{ patient["id"] }}
+                        </td>
+
+                        <td>
+                            {{ patient["patient_name"] }}
+                        </td>
+
+                        <td>
+                            {{ patient["father_name"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ patient["age"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ patient["gender"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ patient["phone"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ patient["patient_type"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ patient["address"] or "-" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            تر اوسه هېڅ ناروغ نه دی ثبت شوی.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+
+اوس مهمه مرحله
+
+"patients.html" مو تیار شو، خو لا یې "hospital.py" سره نه دی وصل کړی.
+
+نو اوس په "hospital.py" کې د ډاکټرانو Route لاندې دا Route هم ورزیاتوو:
+
+@app.route("/patients", methods=["GET", "POST"])
+def patients():
+
+    connection = get_db()
+    cursor = connection.cursor()
+
+    if request.method == "POST":
+
+        patient_name = request.form.get("patient_name")
+        father_name = request.form.get("father_name")
+        age = request.form.get("age")
+        gender = request.form.get("gender")
+        phone = request.form.get("phone")
+        address = request.form.get("address")
+        patient_type = request.form.get("patient_type")
+        notes = request.form.get("notes")
+
+        cursor.execute("""
+            INSERT INTO patients (
+                patient_name,
+                father_name,
+                age,
+                gender,
+                phone,
+                address,
+                patient_type,
+                notes
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            patient_name,
+            father_name,
+            age,
+            gender,
+            phone,
+            address,
+            patient_type,
+            notes
+        ))
+
+        connection.commit()
+
+    cursor.execute("""
+        SELECT *
+        FROM patients
+        ORDER BY id DESC
+    """)
+
+    patients = cursor.fetchall()
+
+    connection.close()
+
+    return render_template(
+        "patients.html",
+        patients=patients
+    )
+
+بیا به "dashboard.html" کې د ناروغانو تڼۍ:
+
+<a href="#">
+
+په دې بدله کړه:
+
+<a href="/patients">
+
+بیا "Ctrl + S" → CMD کې:
+
+py hospital.py
+
+او Chrome کې:
+
+http://127.0.0.1:5000/patients
+
+که د ناروغ فورمه خلاصه شوه، لومړی یو آزمایښتي ناروغ ثبت کړه. وروسته به یې له ډاکټر سره وصل کړو.

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تنظیمات | ځلاند روغتون</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 55px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <div class="logo">
+        ⚙️
+    </div>
+
+    <h1>
+        د روغتون تنظیمات
+    </h1>
+
+    <p>
+        د روغتون معلومات بدل کړئ
+    </p>
+
+</div>
+
+
+<div class="container">
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <div class="box">
+
+        <h2>
+            🏥 د روغتون معلومات
+        </h2>
+
+
+        <form method="POST">
+
+            <label>
+                د روغتون نوم
+            </label>
+
+            <input
+                type="text"
+                name="hospital_name"
+                value="{{ settings['hospital_name'] or '' }}"
+                required
+            >
+
+
+            <label>
+                پته
+            </label>
+
+            <input
+                type="text"
+                name="address"
+                value="{{ settings['address'] or '' }}"
+            >
+
+
+            <label>
+                د ټیلیفون شمېره
+            </label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ settings['phone'] or '' }}"
+            >
+
+
+            <label>
+                ایمیل
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ settings['email'] or '' }}"
+            >
+
+
+            <label>
+                لوګو
+            </label>
+
+            <input
+                type="text"
+                name="logo"
+                value="{{ settings['logo'] or '🏥' }}"
+            >
+
+
+            <label>
+                د رنګ کوډ
+            </label>
+
+            <input
+                type="text"
+                name="theme_color"
+                value="{{ settings['theme_color'] or '#2563eb' }}"
+            >
+
+
+            <button type="submit">
+                💾 تنظیمات خوندي کړه
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

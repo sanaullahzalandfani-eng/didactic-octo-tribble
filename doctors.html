@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ډاکټران</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header-icon {
+            font-size: 55px;
+        }
+
+        .header h1 {
+            margin: 8px 0;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+
+        /* BOX */
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.08);
+        }
+
+
+        .box h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 15px;
+        }
+
+
+        label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+        }
+
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            font-family: inherit;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #2563eb;
+        }
+
+
+        textarea {
+            resize: vertical;
+        }
+
+
+        /* BUTTON */
+
+        .btn {
+
+            margin-top: 20px;
+
+            padding: 13px 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+        }
+
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+        }
+
+
+        th,
+        td {
+
+            padding: 13px;
+
+            border-bottom:
+                1px solid #e2e8f0;
+
+            text-align: center;
+        }
+
+
+        th {
+
+            background: #eff6ff;
+
+            color: #1e3a8a;
+        }
+
+
+        tr:hover {
+
+            background: #f8fafc;
+        }
+
+
+        /* EMPTY */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #64748b;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="header-icon">
+        👨‍⚕️
+    </div>
+
+    <h1>
+        د ډاکټرانو مدیریت
+    </h1>
+
+    <p>
+        د روغتون د ډاکټرانو ثبت او مدیریت
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- BACK -->
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <!-- ADD DOCTOR -->
+
+    <div class="box">
+
+        <h2>
+            ➕ نوی ډاکټر ثبت کړه
+        </h2>
+
+
+        <form method="POST">
+
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+
+                <div>
+
+                    <label>
+                        د ډاکټر نوم
+                    </label>
+
+                    <input
+                        type="text"
+                        name="doctor_name"
+                        placeholder="د ډاکټر بشپړ نوم"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- GENDER -->
+
+                <div>
+
+                    <label>
+                        جنسیت
+                    </label>
+
+                    <select name="gender">
+
+                        <option value="">
+                            انتخاب کړئ
+                        </option>
+
+                        <option value="نارینه">
+                            نارینه
+                        </option>
+
+                        <option value="ښځینه">
+                            ښځینه
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SPECIALTY -->
+
+                <div>
+
+                    <label>
+                        تخصص
+                    </label>
+
+                    <input
+                        type="text"
+                        name="specialty"
+                        placeholder="مثلاً داخله، جراحي، ولادي"
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div>
+
+                    <label>
+                        د تلیفون شمېره
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        placeholder="0700000000"
+                    >
+
+                </div>
+
+
+                <!-- FEE -->
+
+                <div>
+
+                    <label>
+                        د ناروغ معاینې فیس
+                    </label>
+
+                    <input
+                        type="text"
+                        name="consultation_fee"
+                        value=""
+                        placeholder="مثلاً 500"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <div style="margin-top:15px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="اختیاري یادښت"
+                ></textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                💾 ډاکټر ثبت کړه
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- DOCTORS LIST -->
+
+    <div class="box">
+
+        <h2>
+            📋 د ډاکټرانو لست
+        </h2>
+
+
+        {% if doctors %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            نوم
+                        </th>
+
+                        <th>
+                            جنسیت
+                        </th>
+
+                        <th>
+                            تخصص
+                        </th>
+
+                        <th>
+                            تلیفون
+                        </th>
+
+                        <th>
+                            د معاینې فیس
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for doctor in doctors %}
+
+                    <tr>
+
+                        <td>
+                            {{ doctor["id"] }}
+                        </td>
+
+                        <td>
+                            {{ doctor["doctor_name"] }}
+                        </td>
+
+                        <td>
+                            {{ doctor["gender"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ doctor["specialty"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ doctor["phone"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ doctor["consultation_fee"] or 0 }}
+                            AFN
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            تر اوسه هېڅ ډاکټر نه دی ثبت شوی.
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

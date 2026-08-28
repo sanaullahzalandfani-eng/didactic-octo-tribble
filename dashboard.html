@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ځلاند روغتون | Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 55px;
+        }
+
+        .header h1 {
+            margin: 8px 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 45px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: #475569;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .menu {
+            margin-top: 35px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(200px, 1fr)
+                );
+
+            gap: 18px;
+        }
+
+        .menu a {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            color: #1e293b;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 4px 12px
+                rgba(0,0,0,0.08);
+
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #2563eb;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .menu-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #1e293b;
+            color: white;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo">
+        🏥
+    </div>
+
+    <h1>
+        ځلاند روغتون
+    </h1>
+
+    <p>
+        د روغتون د مدیریت بشپړ سیسټم
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                🧑‍🤝‍🧑
+            </div>
+
+            <h3>
+                ټول ناروغان
+            </h3>
+
+            <div class="number">
+                {{ total_patients }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                👨‍⚕️
+            </div>
+
+            <h3>
+                ټول ډاکټران
+            </h3>
+
+            <div class="number">
+                {{ total_doctors }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                💊
+            </div>
+
+            <h3>
+                ټول درمل
+            </h3>
+
+            <div class="number">
+                {{ total_medicines }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                🩺
+            </div>
+
+            <h3>
+                طبي سامان
+            </h3>
+
+            <div class="number">
+                {{ total_equipment }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- MENU -->
+
+    <div class="menu">
+
+
+        <!-- DOCTORS -->
+
+        <a href="/doctors">
+
+            <div class="menu-icon">
+                👨‍⚕️
+            </div>
+
+            ډاکټران
+
+        </a>
+
+
+        <!-- PATIENTS -->
+
+        <a href="/patients">
+
+            <div class="menu-icon">
+                🧑‍🤝‍🧑
+            </div>
+
+            ناروغان
+
+        </a>
+
+
+        <!-- MEDICINES -->
+
+        <a href="/medicines">
+
+            <div class="menu-icon">
+                💊
+            </div>
+
+            درمل
+
+        </a>
+
+
+        <!-- MEDICINE USAGE -->
+
+        <a href="/medicine-usage">
+
+            <div class="menu-icon">
+                📤
+            </div>
+
+            د درملو مصرف
+
+        </a>
+
+
+        <!-- EQUIPMENT -->
+
+        <a href="/equipment">
+
+            <div class="menu-icon">
+                🩺
+            </div>
+
+            طبي سامان آلات
+
+        </a>
+
+
+        <!-- EQUIPMENT USAGE -->
+
+        <a href="/equipment-usage">
+
+            <div class="menu-icon">
+                📦
+            </div>
+
+            د طبي سامان مصرف
+
+        </a>
+
+
+        <!-- INCOME -->
+
+        <a href="/income">
+
+            <div class="menu-icon">
+                💰
+            </div>
+
+            عایدات
+
+        </a>
+
+
+        <!-- EXPENSES -->
+
+        <a href="/expenses">
+
+            <div class="menu-icon">
+                💸
+            </div>
+
+            مصارف
+
+        </a>
+
+
+        <!-- REPORTS -->
+
+        <a href="/reports">
+
+            <div class="menu-icon">
+                📊
+            </div>
+
+            راپورونه
+
+        </a>
+
+
+        <!-- SETTINGS -->
+
+        <a href="/settings">
+
+            <div class="menu-icon">
+                ⚙️
+            </div>
+
+            تنظیمات
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+<div class="footer">
+
+    ځلاند روغتون © 2026
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>د درملو مدیریت</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .header-icon {
+            font-size: 55px;
+        }
+
+        .header h1 {
+            margin: 8px 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .box h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="header-icon">
+        💊
+    </div>
+
+    <h1>
+        د درملو مدیریت
+    </h1>
+
+    <p>
+        د روغتون د درملو ثبت او موجودي
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <!-- ADD MEDICINE -->
+
+    <div class="box">
+
+        <h2>
+            ➕ نوی درمل ثبت کړه
+        </h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label>
+                        د درمل نوم
+                    </label>
+
+                    <input
+                        type="text"
+                        name="medicine_name"
+                        placeholder="مثلاً Paracetamol"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        د درمل ډول
+                    </label>
+
+                    <select name="medicine_type">
+
+                        <option value="">
+                            انتخاب کړئ
+                        </option>
+
+                        <option value="Tablet">
+                            Tablet
+                        </option>
+
+                        <option value="Capsule">
+                            Capsule
+                        </option>
+
+                        <option value="Syrup">
+                            Syrup
+                        </option>
+
+                        <option value="Injection">
+                            Injection
+                        </option>
+
+                        <option value="Drops">
+                            Drops
+                        </option>
+
+                        <option value="Cream">
+                            Cream
+                        </option>
+
+                        <option value="Other">
+                            نور
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        واحد
+                    </label>
+
+                    <select name="unit">
+
+                        <option value="">
+                            انتخاب کړئ
+                        </option>
+
+                        <option value="دانه">
+                            دانه
+                        </option>
+
+                        <option value="بسته">
+                            بسته
+                        </option>
+
+                        <option value="بوتل">
+                            بوتل
+                        </option>
+
+                        <option value="امپول">
+                            امپول
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        راوړل شوی مقدار
+                    </label>
+
+                    <input
+                        type="text"
+                        name="quantity_in"
+                        placeholder="مثلاً 100"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        د اخیستلو قیمت
+                    </label>
+
+                    <input
+                        type="text"
+                        name="purchase_price"
+                        placeholder="مثلاً 5000"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        د خرڅلاو/ورکړې قیمت
+                    </label>
+
+                    <input
+                        type="text"
+                        name="selling_price"
+                        placeholder="مثلاً 60"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Batch Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="batch_number"
+                        placeholder="Batch نمبر"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        د ختمېدو نېټه
+                    </label>
+
+                    <input
+                        type="date"
+                        name="expiry_date"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        عرضه کوونکی / شرکت
+                    </label>
+
+                    <input
+                        type="text"
+                        name="supplier"
+                        placeholder="د شرکت نوم"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div style="margin-top:15px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="اختیاري یادښت"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                💾 درمل ثبت کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- MEDICINE LIST -->
+
+    <div class="box">
+
+        <h2>
+            📦 د درملو موجودي
+        </h2>
+
+        {% if medicines %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>د درمل نوم</th>
+
+                        <th>ډول</th>
+
+                        <th>واحد</th>
+
+                        <th>داخل مقدار</th>
+
+                        <th>مصرف</th>
+
+                        <th>پاتې</th>
+
+                        <th>قیمت</th>
+
+                        <th>ختمېدو نېټه</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for medicine in medicines %}
+
+                    <tr>
+
+                        <td>
+                            {{ medicine["id"] }}
+                        </td>
+
+                        <td>
+                            {{ medicine["medicine_name"] }}
+                        </td>
+
+                        <td>
+                            {{ medicine["medicine_type"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ medicine["unit"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ medicine["quantity_in"] or 0 }}
+                        </td>
+
+                        <td>
+                            {{ medicine["quantity_out"] or 0 }}
+                        </td>
+
+                        <td>
+                            {{ medicine["quantity_in"]|int - medicine["quantity_out"]|int }}
+                        </td>
+
+                        <td>
+                            {{ medicine["selling_price"] or 0 }} AFN
+                        </td>
+
+                        <td>
+                            {{ medicine["expiry_date"] or "-" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            تر اوسه هېڅ درمل نه دي ثبت شوي.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مصارف | ځلاند روغتون</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .icon {
+            font-size: 50px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #dc2626;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #fef2f2;
+        }
+
+        .total {
+            margin-top: 20px;
+            padding: 18px;
+            background: #fef2f2;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            color: #b91c1c;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="icon">
+        💸
+    </div>
+
+    <h1>
+        د روغتون مصارف
+    </h1>
+
+    <p>
+        د روغتون د ټولو مصارفو ثبت او مدیریت
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <div class="box">
+
+        <h2>
+            ➕ نوی مصرف ثبت کړه
+        </h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label>
+                        د مصرف ډول
+                    </label>
+
+                    <select name="expense_type" required>
+
+                        <option value="">
+                            انتخاب کړه
+                        </option>
+
+                        <option value="د درملو اخیستل">
+                            د درملو اخیستل
+                        </option>
+
+                        <option value="د طبي سامان اخیستل">
+                            د طبي سامان اخیستل
+                        </option>
+
+                        <option value="د کارکوونکو مصرف">
+                            د کارکوونکو مصرف
+                        </option>
+
+                        <option value="برق">
+                            برق
+                        </option>
+
+                        <option value="اوبه">
+                            اوبه
+                        </option>
+
+                        <option value="کرایه">
+                            کرایه
+                        </option>
+
+                        <option value="نور مصرف">
+                            نور مصرف
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        مبلغ
+                    </label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        min="0"
+                        step="0.01"
+                        required
+                        placeholder="مثلاً 5000"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        نېټه
+                    </label>
+
+                    <input
+                        type="date"
+                        name="expense_date"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div style="margin-top:18px;">
+
+                <label>
+                    تشریح
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="3"
+                    placeholder="د مصرف په اړه معلومات"
+                ></textarea>
+
+            </div>
+
+
+            <div style="margin-top:18px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="2"
+                    placeholder="اختیاري"
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn">
+                💾 مصرف ثبت کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="box">
+
+        <h2>
+            📋 د مصارفو تاریخچه
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>د مصرف ډول</th>
+                    <th>مبلغ</th>
+                    <th>نېټه</th>
+                    <th>تشریح</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for expense in expenses %}
+
+                <tr>
+
+                    <td>
+                        {{ expense['id'] }}
+                    </td>
+
+                    <td>
+                        {{ expense['expense_type'] }}
+                    </td>
+
+                    <td>
+                        {{ expense['amount'] }}
+                    </td>
+
+                    <td>
+                        {{ expense['expense_date'] }}
+                    </td>
+
+                    <td>
+                        {{ expense['description'] or '-' }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        <div class="total">
+
+            ټول مصارف:
+            {{ total_expenses }}
+            افغانۍ
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

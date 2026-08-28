@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>عایدات | ځلاند روغتون</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        .icon {
+            font-size: 50px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .total {
+            margin-top: 20px;
+            padding: 18px;
+            background: #eff6ff;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="icon">
+        💰
+    </div>
+
+    <h1>
+        د روغتون عایدات
+    </h1>
+
+    <p>
+        د عایداتو ثبت او مدیریت
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <div class="box">
+
+        <h2>
+            ➕ نوی عاید ثبت کړه
+        </h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label>
+                        د عاید ډول
+                    </label>
+
+                    <select name="income_type" required>
+
+                        <option value="">
+                            انتخاب کړه
+                        </option>
+
+                        <option value="د ناروغ معاينې فیس">
+                            د ناروغ معاينې فیس
+                        </option>
+
+                        <option value="د درملو خرڅ">
+                            د درملو خرڅ
+                        </option>
+
+                        <option value="د طبي سامان خرڅ">
+                            د طبي سامان خرڅ
+                        </option>
+
+                        <option value="نور عاید">
+                            نور عاید
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        ناروغ
+                    </label>
+
+                    <select name="patient_id">
+
+                        <option value="">
+                            ناروغ انتخاب کړه
+                        </option>
+
+                        {% for patient in patients %}
+
+                        <option value="{{ patient['id'] }}">
+                            {{ patient['patient_name'] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        ډاکټر
+                    </label>
+
+                    <select name="doctor_id">
+
+                        <option value="">
+                            ډاکټر انتخاب کړه
+                        </option>
+
+                        {% for doctor in doctors %}
+
+                        <option value="{{ doctor['id'] }}">
+                            {{ doctor['doctor_name'] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        مبلغ
+                    </label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        min="0"
+                        step="0.01"
+                        required
+                        placeholder="مثلاً 500"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        نېټه
+                    </label>
+
+                    <input
+                        type="date"
+                        name="income_date"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div style="margin-top:18px;">
+
+                <label>
+                    تشریح
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="3"
+                    placeholder="د عاید په اړه معلومات"
+                ></textarea>
+
+            </div>
+
+
+            <div style="margin-top:18px;">
+
+                <label>
+                    یادښت
+                </label>
+
+                <textarea
+                    name="notes"
+                    rows="2"
+                    placeholder="اختیاري"
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn">
+                💾 عاید ثبت کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="box">
+
+        <h2>
+            📋 د عایداتو تاریخچه
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>د عاید ډول</th>
+                    <th>ناروغ</th>
+                    <th>ډاکټر</th>
+                    <th>مبلغ</th>
+                    <th>نېټه</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for income in incomes %}
+
+                <tr>
+
+                    <td>
+                        {{ income['id'] }}
+                    </td>
+
+                    <td>
+                        {{ income['income_type'] }}
+                    </td>
+
+                    <td>
+                        {{ income['patient_name'] or '-' }}
+                    </td>
+
+                    <td>
+                        {{ income['doctor_name'] or '-' }}
+                    </td>
+
+                    <td>
+                        {{ income['amount'] }}
+                    </td>
+
+                    <td>
+                        {{ income['income_date'] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        <div class="total">
+
+            ټول عایدات:
+            {{ total_income }}
+
+            افغانۍ
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

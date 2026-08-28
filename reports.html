@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>راپورونه | ځلاند روغتون</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .icon {
+            font-size: 50px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .filter {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(200px, 1fr)
+            );
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(200px, 1fr)
+            );
+            gap: 18px;
+        }
+
+        .card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-icon {
+            font-size: 38px;
+        }
+
+        .card h3 {
+            margin: 8px 0;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .profit {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        th {
+            background: #eff6ff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media print {
+
+            .back,
+            .filter,
+            button {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .box {
+                box-shadow: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="icon">
+        📊
+    </div>
+
+    <h1>
+        د روغتون راپورونه
+    </h1>
+
+    <p>
+        ورځنی، هفتوار او میاشتنی مالي راپور
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <a href="/" class="back">
+        ⬅ Dashboard ته بېرته
+    </a>
+
+
+    <!-- FILTER -->
+
+    <div class="box">
+
+        <h2>
+            🔎 د راپور موده وټاکئ
+        </h2>
+
+        <form method="GET">
+
+            <div class="filter">
+
+                <div>
+
+                    <label>
+                        د راپور ډول
+                    </label>
+
+                    <select name="period">
+
+                        <option value="daily"
+                            {% if period == "daily" %}selected{% endif %}>
+                            ورځنی راپور
+                        </option>
+
+                        <option value="weekly"
+                            {% if period == "weekly" %}selected{% endif %}>
+                            هفتوار راپور
+                        </option>
+
+                        <option value="monthly"
+                            {% if period == "monthly" %}selected{% endif %}>
+                            میاشتنی راپور
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        نېټه
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        value="{{ selected_date }}"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button type="submit">
+                📊 راپور ښکاره کړه
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="box">
+
+        <h2>
+            📋 د راپور لنډیز
+        </h2>
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🧑‍🤝‍🧑
+                </div>
+
+                <h3>
+                    ناروغان
+                </h3>
+
+                <div class="number">
+                    {{ total_patients }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    👨‍⚕️
+                </div>
+
+                <h3>
+                    ډاکټران
+                </h3>
+
+                <div class="number">
+                    {{ doctor_count }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💰
+                </div>
+
+                <h3>
+                    ټول عاید
+                </h3>
+
+                <div class="number">
+                    {{ total_income }}
+                </div>
+
+                <small>
+                    افغانۍ
+                </small>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💸
+                </div>
+
+                <h3>
+                    ټول مصرف
+                </h3>
+
+                <div class="number">
+                    {{ total_expenses }}
+                </div>
+
+                <small>
+                    افغانۍ
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="profit">
+
+            💵 خالصه پاتې پیسې:
+
+            {{ net_income }}
+
+            افغانۍ
+
+        </div>
+
+    </div>
+
+
+    <!-- INCOME REPORT -->
+
+    <div class="box">
+
+        <h2>
+            💰 د عایداتو راپور
+        </h2>
+
+        {% if incomes %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>د عاید ډول</th>
+                    <th>ناروغ</th>
+                    <th>ډاکټر</th>
+                    <th>مبلغ</th>
+                    <th>نېټه</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in incomes %}
+
+                <tr>
+
+                    <td>
+                        {{ item['id'] }}
+                    </td>
+
+                    <td>
+                        {{ item['income_type'] }}
+                    </td>
+
+                    <td>
+                        {{ item['patient_name'] or '-' }}
+                    </td>
+
+                    <td>
+                        {{ item['doctor_name'] or '-' }}
+                    </td>
+
+                    <td>
+                        {{ item['amount'] }}
+                    </td>
+
+                    <td>
+                        {{ item['income_date'] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            په دې موده کې عایدات نشته.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- EXPENSE REPORT -->
+
+    <div class="box">
+
+        <h2>
+            💸 د مصارفو راپور
+        </h2>
+
+        {% if expenses %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>#</th>
+                    <th>د مصرف ډول</th>
+                    <th>مبلغ</th>
+                    <th>نېټه</th>
+                    <th>تشریح</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in expenses %}
+
+                <tr>
+
+                    <td>
+                        {{ item['id'] }}
+                    </td>
+
+                    <td>
+                        {{ item['expense_type'] }}
+                    </td>
+
+                    <td>
+                        {{ item['amount'] }}
+                    </td>
+
+                    <td>
+                        {{ item['expense_date'] }}
+                    </td>
+
+                    <td>
+                        {{ item['description'] or '-' }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            په دې موده کې مصارف نشته.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DOCTOR REPORT -->
+
+    <div class="box">
+
+        <h2>
+            👨‍⚕️ د ډاکټرانو راپور
+        </h2>
+
+        {% if doctors_report %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ډاکټر</th>
+                    <th>ټول ناروغان</th>
+                    <th>ټول فیس</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for doctor in doctors_report %}
+
+                <tr>
+
+                    <td>
+                        {{ doctor['doctor_name'] }}
+                    </td>
+
+                    <td>
+                        {{ doctor['patients_count'] }}
+                    </td>
+
+                    <td>
+                        {{ doctor['doctor_income'] }}
+                        افغانۍ
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            د ډاکټرانو معلومات نشته.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="box">
+
+        <button onclick="window.print()">
+            🖨️ راپور چاپ کړه
+        </button>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>
